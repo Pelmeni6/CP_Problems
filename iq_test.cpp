@@ -12,10 +12,7 @@ int main(){
     }
     if (A[1] % 2 != A[n-1] % 2)
     {
-        if (A[1] % 2 == A[n] % 2)
-        {
-            cnt = A[1] % 2;
-        }
+        if (A[1] % 2 == A[n] % 2) cnt = A[1] % 2;
         else cnt = A[n] % 2;
     }
     else cnt = A[1] % 2;
