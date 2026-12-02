@@ -2,7 +2,7 @@
 typedef long long ll;
 using namespace std;
 
-ll lcm(ll x, ll y){return (x * y) / (__gcd(x, y));}
+ll lcm(ll x, ll y){return (x / (__gcd(x, y))) * y;}
 
 ll rec(ll idx, ll curr, ll cnt, ll n, const vector<ll>& A) {
     if (curr > n || idx == (ll)A.size()) return 0;
