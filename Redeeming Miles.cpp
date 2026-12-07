@@ -43,7 +43,7 @@ vector<long long> millas(int N, vector<int>& a, vector<int>& b, vector<int>& d, 
 //    cin >> n >> m;
 //    vector<int> a(m), b(m), d(m), M(m);
 //    for (int i = 0; i < m; i++) cin >> a[i] >> b[i] >> d[i] >> M[i];
-//    vector<ll> ans = millas(n, a, b, d, M);
+//    vector<long long> ans = millas(n, a, b, d, M);
 //    cout << ans[0] << ' ' << ans[1];
 //    return 0;
 //}
