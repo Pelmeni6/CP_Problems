@@ -2,17 +2,14 @@
 typedef long long ll;
 using namespace std;
 vector<ll> dp(10);
-
+ 
 void solve(){
     ll n, ans = 1;
     cin >> n;
-    while (n)
-    {
-        ans *= dp[n % 10], n /= 10;
-    }
+    while (n) ans *= dp[n % 10], n /= 10;
     cout << ans << '\n';
 }
-
+ 
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(0);
