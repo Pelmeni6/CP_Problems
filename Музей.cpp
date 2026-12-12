@@ -7,8 +7,15 @@ ll dijkstra(ll n, ll s, const vector<vector<pair<ll, ll>>>& edge,
     ll ans = 1e18;
     vector<ll> cost(n + 1, 1e18);
     priority_queue<pair<ll, ll>, vector<pair<ll, ll>>, greater<pair<ll, ll>>> q;
-    cost[s] = A[s];
-    q.push({A[s], s});
+    for (auto &&[to, w] : edge[s])
+    {
+        if (A[s] + w < cost[to] && to != s)
+        {
+            cost[to] = A[s] + w;
+            q.push({cost[to], to});
+        }
+    }
+    
     while (!q.empty())
     {
         auto [curr, x] = q.top();
@@ -16,14 +23,14 @@ ll dijkstra(ll n, ll s, const vector<vector<pair<ll, ll>>>& edge,
         if (cost[x] != curr) continue;
         for (auto &&[to, w] : edge[x])
         {
-            if (cost[to] > curr + w || s == to)
+            if (cost[to] > curr + w)
             {
                 cost[to] = curr + w;
                 q.push({cost[to], to});
             }
         }
     }
-    return cost[s];
+    return cost[s] - A[s];
 }
 
 int main(){
