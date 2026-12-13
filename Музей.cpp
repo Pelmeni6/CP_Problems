@@ -38,21 +38,16 @@ int main(){
     cin.tie(0);
     ll n, m, ans = 1e18;
     cin >> n >> m;
+    vector<vector<pair<ll, ll>>> edge(n + 1);
     vector<ll> A(n + 1);
     for (int i = 1; i <= n; i++) cin >> A[i];
-    vector<vector<pair<ll, ll>>> edge(n + 1), in(n + 1);
     for (int i = 0; i < m; i++)
     {
         ll u, v, w;
         cin >> u >> v >> w;
         edge[u].push_back({v, w + A[v]});
-        in[v].push_back({u, w + A[u]});
     }
-    for (int i = 1; i <= n; i++)
-    {
-        ll curr = dijkstra(n, i, edge, A);
-        ans = min(ans, curr);
-    }
+    for (int i = 1; i <= n; i++) ans = min(ans, dijkstra(n, i, edge, A));
     cout << ans;
     return 0;
 }
