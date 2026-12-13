@@ -10,7 +10,7 @@ struct DO {
         if (lazy[x] == -1) return;
         t[x + x] = lazy[x + x] = lazy[x], t[x + x + 1] = lazy[x + x + 1] = lazy[x], lazy[x] = -1;
     }
-    void upd(ll x, ll l, ll r, ll tl, ll tr, ll y){
+    void upd_1(ll x, ll l, ll r, ll tl, ll tr, ll y){
         if (tl > tr) return;
         if (l == tl && r == tr)
         {
@@ -19,18 +19,18 @@ struct DO {
         }
         push(x);
         ll m = l + (r - l) / 2;
-        upd(x + x, l, m, tl, min(tr, m), y);
-        upd(x + x + 1, m + 1, r, max(tl, m + 1), tr, y);
+        upd_1(x + x, l, m, tl, min(tr, m), y);
+        upd_1(x + x + 1, m + 1, r, max(tl, m + 1), tr, y);
     }
-    ll get(ll x, ll l, ll r, ll i){
+    ll get_1(ll x, ll l, ll r, ll i){
         if (l == r) return t[x];
         push(x);
         ll m = l + (r - l) / 2;
-        if (i <= m) return get(x + x, l, m, i);
-        return get(x + x + 1, m + 1, r, i);
+        if (i <= m) return get_1(x + x, l, m, i);
+        return get_1(x + x + 1, m + 1, r, i);
     }
-    void upd(ll l, ll r, ll y) {upd(1, 1, MX, l, r, y);}
-    ll get (ll i) {return get(1, 1, MX, i);}
+    void upd(ll l, ll r, ll y) {upd_1(1, 1, MX, l, r, y);}
+    ll get (ll i) {return get_1(1, 1, MX, i);}
 };
 
 
@@ -56,6 +56,7 @@ int main(){
             ll curr = 1e18;
             auto [y, x, r] = A[k];
             if (x > 1) curr = min(curr, 1 + dp[t.get(x - 1)]);
+            if (x == 1) curr = 1;
             curr = min(curr, 1 + dp[t.get(r)]);
             dp[k + 1] = curr;
         }
