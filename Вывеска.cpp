@@ -15,8 +15,7 @@ bool dfs(ll idx, string& s, vector<ll>& pos, vector<pair<char, char>>& A){
             used[i] = true;
             if (l[i] == -1 || dfs(l[i], s, pos, A))
             {
-                l[i] = idx;
-                r[idx] = i + 1;
+                l[i] = idx, r[idx] = i + 1;
                 return true;
             }
         }
