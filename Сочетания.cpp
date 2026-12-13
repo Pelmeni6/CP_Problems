@@ -18,15 +18,14 @@ int main(){
     cin.tie(0);
     ll n, k, m, ans = 1e18;
     cin >> n >> k >> m;
-    ll temp = m;
-    for (ll i = 2; i * i <= temp; i++)
+    for (ll i = 2; i * i <= m; i++)
     {
         ll curr = 0;
-        if (temp % i != 0) continue;
-        while (temp % i == 0) temp /= i, curr++;
+        if (m % i != 0) continue;
+        while (m % i == 0) m /= i, curr++;
         ans = min(ans, cnk(n, k, i, curr));
     }
-    if (temp > 1) ans = min(ans, cnk(n, k, temp, 1));
+    if (m > 1) ans = min(ans, cnk(n, k, m, 1));
     cout << ans;
     return 0;
 }
