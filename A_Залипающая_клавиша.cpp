@@ -3,18 +3,15 @@ typedef long long ll;
 using namespace std;
 
 void solve(){
-    ll n, ans = 0;
+    ll n, ans = 0, i = 0;
     cin >> n;
     string s;
     cin >> s;
-    map<char, bool> freq;
-    for (int i = 1; i <= n; i++)
-    {
-        if (s[i] == s[i - 1]) freq[s[i]] = true;
-    }
-    for (auto &&[key, val] : freq)
-    {
-        if (val) ans++;
+    while (i <= n) {
+        int j = i;
+        while (j <= n && s[j] == s[i]) j++;
+        if (j - i >= 2) ans++;
+        i = j;
     }
     cout << ans << '\n';
 }
