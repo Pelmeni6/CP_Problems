@@ -17,7 +17,7 @@ void solve(){
         if (pos[A[r]] >= l) ans++, l = pos[A[r]] + 1;
         pos[A[r]] = r;
     }
-    cout << ans;
+    cout << ans << '\n';
 }
 
 int main(){
@@ -28,7 +28,6 @@ int main(){
     while (t--)
     {
         solve();
-        cout << '\n';
     }
     return 0;
 }
