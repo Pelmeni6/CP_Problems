@@ -8,7 +8,7 @@ int main(){
     ll n, k, len = 1, log = 0;
     cin >> n >> k;
     if (k == 1) {cout << n << '\n'; return 0;}
-    while (len * len <= n) len++;
+    while (len * len <= 10 * n) len++;
     while ((1 << log) <= n) log++;
     if (k >= log) {cout << log; return 0;}
     vector<vector<ll>> dp(k + 1, vector<ll> (len + 1, 1));
