@@ -7,13 +7,15 @@ int main(){
     cin.tie(0);
     ll n, k, len = 1, log = 0;
     cin >> n >> k;
-    for ( ; len * len <= n; len++)
-    for ( ; (1 << log) <= n; log++)
+    if (k == 1) {cout << n << '\n'; return 0;}
+    while (len * len <= n) len++;
+    while ((1 << log) <= n) log++;
     if (k >= log) {cout << log; return 0;}
     vector<vector<ll>> dp(k + 1, vector<ll> (len + 1, 1));
+    for (int i = 0; i <= len; i++) dp[1][i] = i;
     for (int i = 2; i <= k; i++)
     {
-        for (int j = 2; j <= len; j++) dp[i][j] += dp[i - 1][j - 1] + dp[i][j - 1];
+        for (int j = 2; j <= len; j++) dp[i][j] = dp[i - 1][j - 1] + dp[i][j - 1] + 1;
     }
     for (int i = 1; i <= len; i++)
     {
