@@ -23,7 +23,7 @@ pair<string, bool> calc(string s, ll l){
     }
     reverse(res.begin(), res.end());
     for (int i = 0; i < n; i++) ans.push_back(res[(n + i - 1) % n]);
-    return {ans, f == temp};
+    return {ans, f == temp && rem == 0};
 }
 
 void solve(){
