@@ -30,7 +30,7 @@ void solve(){
     string s, ans, check;
     cin >> s;
     n = s.size();
-    for (int i = 0; i < n; i++) ans.push_back(dict[b]);
+    for (int i = 0; i < n; i++) ans.push_back(dict[b - 1]);
     check = ans;
     for (int i = 1; i < b; i++)
     {
