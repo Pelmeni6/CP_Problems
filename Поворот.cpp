@@ -23,22 +23,33 @@ pair<string, bool> calc(string s, ll l){
     }
     reverse(res.begin(), res.end());
     for (int i = 0; i < n; i++) ans.push_back(res[(n + i - 1) % n]);
-    return {ans, f == temp && rem == 0};
+    return {ans, f == temp && rem == 0 && ans[0] != '0' && ans[1] != '0'};
+}
+
+bool f(ll n, bool ok, const string& curr, const string& ans){
+    if (!ok || curr.size() != n) return false;
+    if (ans.empty()) return true;
+    if (curr.size() != ans.size()) return curr.size() < ans.size();
+    return curr < ans;
 }
 
 void solve(){
-    string s, ans, check;
+    string s, ans;
     cin >> s;
     n = s.size();
-    for (int i = 0; i < n; i++) ans.push_back(dict[b - 1]);
-    check = ans;
-    for (int i = 1; i < b; i++)
+    for (int i = 0; i <= b + 2; i++)
     {
-        rem = 0;
-        auto[curr, ok] = calc(s, i);
-        if (ok && curr.size() == n) ans = min(ans, curr);
+        n = s.size();
+        for (int i = 1; i < b; i++)
+        {
+            rem = 0;
+            auto[curr, ok] = calc(s, i);
+            if (f(n, ok, curr, ans)) ans = curr;
+        }
+        s = "0" + s;
     }
-    if (ans == check) cout << "0\n";
+    
+    if (ans.empty()) cout << "0\n";
     else cout << ans << '\n';
 }
 
