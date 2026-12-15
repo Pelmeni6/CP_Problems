@@ -36,7 +36,7 @@ void solve(){
     {
         rem = 0;
         auto[curr, ok] = calc(s, i);
-        if (ok) ans = min(ans, curr);
+        if (ok && curr.size() == n) ans = min(ans, curr);
     }
     if (ans == check) cout << "0\n";
     else cout << ans << '\n';
