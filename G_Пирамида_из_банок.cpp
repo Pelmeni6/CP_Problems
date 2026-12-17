@@ -3,21 +3,16 @@ typedef long long ll;
 using namespace std;
 const ll MX = 3e6 + 7;
 vector<vector<ll>> dp(1501, vector<ll> (1501));
-vector<ll> px(MX), py(MX);
+vector<ll> ans(MX);
 
 void precalc(){
-    ll tot = 1;
-    for (int i = 1; i < 1500 && tot < MX; i++)
-    {
-        for (int j = i; j >= 1 && tot < MX; j--)
-        {
-            px[tot] = i, py[tot] = i - j + 1, dp[i][i - j + 1] = tot * tot, tot++;
-        }
-    }
-    for (int i = 1; i < 1500; i++)
-    {
-        for (int j = 1; j < 1500; j++) dp[i][j] += dp[i - 1][j] + dp[i][j - 1] - dp[i - 1][j - 1];
-    }
+    ll curr = 1;
+    for (int i = 1; i < 1500; i++) {
+		for (int j = i - 1; j >= 1; j--) {
+			dp[j][i - j] = dp[j - 1][i - j] + dp[j][i - j - 1] - dp[j - 1][i - j - 1] + curr * curr;
+			ans[curr] = dp[j][i - j], curr++;
+		}
+	}
 }
 
 int main(){
@@ -30,7 +25,7 @@ int main(){
     {
         ll x;
         cin >> x;
-        cout << dp[px[x]][py[x]] << '\n';
+        cout << ans[x] << '\n';
     }
     return 0;
 }
