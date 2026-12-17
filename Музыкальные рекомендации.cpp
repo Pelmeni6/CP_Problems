@@ -74,7 +74,6 @@ int main(){
         }
         t.upd(1, 0, kr - 1, idx, A[i].l, A[i].r);
     }
-
     for (int i = 0; i < n; ++i) cout << ans[i] << '\n';
     return 0;
 }
