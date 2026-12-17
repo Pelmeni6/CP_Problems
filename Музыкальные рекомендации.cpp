@@ -49,7 +49,7 @@ struct DO_mn
         t[x] = min(t[x + x], t[x + x + 1]);
     }
     ll get(ll x, ll l, ll r, ll tl, ll tr){
-        if (tl > tr) return 0;
+        if (tl > tr) return 1e18;
         if (l == tl && r == tr) return t[x];
         ll m = l + (r - l) / 2;
         return min(get(x + x, l, m, tl, min(tr, m)), get(x + x + 1, m + 1, r, max(tl, m + 1), tr));
@@ -62,21 +62,36 @@ int main(){
     ll n, m;
     cin >> n >> m;
     vector<tuple<ll, ll, ll>> A(n);
-    vector<ll> ansL(n + 1), ansR(n + 1), ans(n + 1);
+    vector<ll> ansL(n + 1, 1e18), ansR(n + 1), ans(n + 1), val_R(n + 1), val_L(n + 1);
     for (int i = 0; i < n; i++)
     {
         auto&& [l, r, id] = A[i];
         cin >> l >> r;
         id = i + 1;
+        val_R.push_back(r); val_L.push_back(l);
     }
+    sort(val_L.begin(), val_L.end());
+    val_L.erase(unique(val_L.begin(), val_L.end()), val_L.end());
+    sort(val_R.begin(), val_R.end());
+    val_R.erase(unique(val_R.begin(), val_R.end()), val_R.end());
+    ll kl = val_L.size(), kr = val_R.size();
     sort(A.begin(), A.end(), cmp);
-    DO_mx R(n);
+    DO_mn R(kr);
     for (int i = 0; i < n; i++)
     {
         auto&& [l, r, id] = A[i];
-        ll mx_r = R.get(1, 1, n, 1, n);
-        ansR[id] = max(r, mx_r);
-        R.upd(1, 1, n, id, r);
+        ll j = i;
+        while (j < n && l == get<0> (A[j])) {
+            ll p = lower_bound(val_R.begin(), val_R.end(), get<1>(A[j])) - val_R.begin();
+            R.upd(1, 1, kr, p, get<1>(A[j]));
+            j++;
+        }
+        for (int k = i; k < j; i++)
+        {
+            ll p = lower_bound(val_R.begin(), val_R.end(), get<1>(A[k])) - val_R.begin();
+            ansR[get<2>(A[k])] = R.get(1, 1, kr, 1, p);
+        }
+        i = j;
     }
     sort(A.begin(), A.end(), cmp2);
     DO_mn L(n);
