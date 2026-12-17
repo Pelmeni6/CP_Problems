@@ -24,7 +24,7 @@ int main(){
     if (A[1].a > A[0].a)
     {
         ll diff = A[1].a - A[0].a;
-        ans -= (diff * diff * A[0].b * A[1].b) / ((A[1].a * A[0].b) - (A[0].b * A[1].a));
+        ans -= (diff * diff * A[0].b * A[1].b) / ((A[1].a * A[0].b) - (A[0].a * A[1].b));
     }
     cout << fixed << setprecision(3) << ans / 2;
     return 0;
