@@ -87,5 +87,7 @@ int main(){
         ansL[id] = min(mn_l, l);
         L.upd(1, 1, n, id, l);
     }
+    for (auto &&[l, r, id] : A) ans[id] = (ansR[id] - ansL[id] + 1) - (r - l + 1);
+    for (int i = 1; i <= n; i++) cout << ans[i] << '\n';
     return 0;
 }
