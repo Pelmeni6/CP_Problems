@@ -4,11 +4,12 @@ using namespace std;
 
 ll f(ll x, ll H, vector<ll>& A){
     ll n = A.size() - 1, res = 0;
-    for (int i = x; i <= n; i++)
-    {
-        if (A[i] >= H) return res;
+    for (ll i = x; i <= n; i++) {
+        ll need = H - (i - x);
+        if (need <= 0) return res;
+        if (A[i] >= need) return res;
         if (i == n) return 1e18;
-        res += H - A[i];
+        res += need - A[i];
     }
     return res;
 }
