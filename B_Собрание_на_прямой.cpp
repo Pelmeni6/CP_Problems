@@ -3,13 +3,10 @@ typedef long long ll;
 typedef long double ld;
 using namespace std;
 
-ld check(ld m, vector<ll>& A){
-    ld res = 0;
-    for (int i = 0; i < A.size(); i++)
-    {
-        
-    }
-    
+ld f(ld m, vector<ll>& A, vector<ll>& t){
+    ld res = -1e9;
+    for (int i = 0; i < A.size(); i++) res = max(res, t[i] + abs(m - A[i]));
+    return res;
 }
 
 void solve(){
@@ -21,9 +18,12 @@ void solve(){
     ld l = -1e9, r = 1e9, ans;
     for (int i = 0; i < 100; i++)
     {
-
+        ld m1 = l + (r - l) / 3, m2 = r - (r - l) / 3;
+        ld f1 = f(m1, A, t), f2 = f(m2, A, t);
+        if (f1 > f2) l = m1;
+        else r = m2;
     }
-    cout << r << '\n';
+    cout << fixed << setprecision(7) << r << '\n';
 }
 
 int main(){
