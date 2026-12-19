@@ -20,7 +20,7 @@ void solve(){
     ll n, ans = 0, rem = 0;
     cin >> n;
     vector<set<ll>> A(n + 1);
-    used.resize(n + 1); sz.resize(n + 1);
+    used.assign(n + 1, false); sz.resize(n + 1);
     for (int i = 1; i <= n; i++)
     {
         ll x;
@@ -36,7 +36,7 @@ void solve(){
         if (cycle(i, A)) ans++;
         else rem++;
     }
-    cout << ans + max(rem, 1LL) << ' ' << ans + rem << '\n';
+    cout << ans + min(rem, 1LL) << ' ' << ans + rem << '\n';
 }
 
 int main(){
