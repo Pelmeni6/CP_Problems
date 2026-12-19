@@ -5,8 +5,8 @@ using namespace std;
 void solve(){
     ll n;
     cin >> n;
-    vector<ll> A(n);
-    for (auto &&i : A) cin >> i;
+    vector<ll> A(n + 1);
+    for (int i = 1; i <= n; i++) cin >> A[i];
     vector<bool> dp(n + 1);
     dp[0] = true;
     for (int i = 1; i <= n; i++)
