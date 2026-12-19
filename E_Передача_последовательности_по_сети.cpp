@@ -11,8 +11,8 @@ void solve(){
     dp[0] = true;
     for (int i = 1; i <= n; i++)
     {
-        if (A[i] + i <= n) dp[i + A[i]] = dp[i + A[i]] || dp[i - 1];
-        if (i - A[i] - 1 >= 0) dp[i] = dp[i] || dp[i - A[i] - 1];
+        if (A[i] + i <= n && dp[i + A[i]]) dp[i + A[i]] = true;
+        if (i - A[i] - 1 >= 0 && dp[i - A[i] - 1]) dp[i] = true;
     }
     if (dp[n]) cout << "YES\n";
     else cout << "NO\n";
