@@ -5,7 +5,6 @@ using namespace std;
 void solve(){
     ll a, b, ans = 1e18;
     cin >> a >> b;
-    if (a > b) swap(a, b);
     for (int i = 1; i * i <= b; i++)
     {
         if (b % i != 0) continue;
