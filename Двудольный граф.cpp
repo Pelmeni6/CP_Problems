@@ -13,12 +13,15 @@ struct DSU
     }
     ll find(ll x){
         if (p[x] == x) return x;
-        return p[x] = find(x);
+        return p[x] = find(p[x]);
     }
     void add(ll u, ll v){
         ll X = find(u), Y = find(v);
         if (X == Y) return;
         if (A[X].size() > A[Y].size()) swap(X, Y);
+        for (auto &&i : A[X]) A[Y].insert(i);
+        A[X].clear();
+        p[X] = Y;
     }
 };
 
