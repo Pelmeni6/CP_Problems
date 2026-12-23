@@ -12,8 +12,8 @@ ll f(ll x){
 long long rara(long long V, long long X){
     ll ans = f(V);
     if (X > V || X == 0) return ans;
-    ll tar = min(100LL, V / X);
-    for (int i = max(tar - 100, 0LL); i <= tar; i++) ans = min(ans, f(V - X * i) + i);
+    ll tar = V / X;
+    for (ll i = max(tar - 200, 0LL); i <= tar; i++) ans = min(ans, f(V - X * i) + i);
     return ans;
 }
 
