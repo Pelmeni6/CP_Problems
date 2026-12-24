@@ -7,13 +7,12 @@ int main(){
     cin.tie(0);
     ll n, m, ans = 1;
     cin >> n >> m;
-    vector<ll> A(n);
-    map<ll, ll> freq;
+    vector<ll> A(n), freq(m);
     for (int i = 0; i < n; i++)
     {
         cin >> A[i];
         freq[(A[i] % m)]++;
-        if (freq[A[i] % m] >= 2){cout << 0; return 0;}
+        if (freq[A[i] % m] > 1){cout << 0; return 0;}
     }
     for (int i = 0; i < n; i++)
     {
