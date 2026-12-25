@@ -21,9 +21,10 @@ int main(){
     sort(A.begin(), A.end());
     sort(B.begin(), B.end());
     B.erase(unique(B.begin(), B.end()), B.end());
+    ll hard = 0, easy = 0, time = 0, j = 0;
     for (auto &&i : B)
     {
-        ll hard = 0, easy = 0, time = 0, j = 0, curr = 0, rem;
+        ll curr = 0, rem;
         while (j < n && A[j].first <= i)
         {
             auto [x, type] = A[j];
