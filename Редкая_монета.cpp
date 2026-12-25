@@ -10,12 +10,10 @@ ll calc(ll x){
 }
 
 long long rara(long long V, long long X){
-    ll ans = calc(V);
-    if (X <= 2 || X > V) return ans;
-    ll mx = V / X;
+    if (X <= 2 || X > V) return calc(V);
+    ll mx = V / X, k, ans = calc(V);
     for (int i = 0; i <= min(100LL, mx); i++)
     {
-        ll k;
         if (X <= 100) k = i;
         else k = 100 * ((mx - i) / 100) + i;
         ll rem = V - (k * X);
