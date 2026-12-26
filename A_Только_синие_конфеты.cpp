@@ -18,9 +18,9 @@ void solve(){
         else
         {
             ll pos_r = s.find("R");
-            if (pos_r < n - 1) s.replace(pos_r, 2, "B");
+            if (pos_r < s.size() - 1) s.replace(pos_r, 2, "B");
             else s.replace(pos_r - 1, 2, "B");
-            pos_r--;
+            r_cnt--;
         }
     }
     cout << s.size() << '\n';
