@@ -5,7 +5,7 @@ using namespace std;
 void solve(){
     ll n, ans = 0;
     cin >> n;
-    vector<ll> A(n), prev(n), fut(n), st(n);
+    vector<ll> A(n), prev(n, -1), fut(n, n), st;
     for (auto &&i : A) cin >> i;
     for (int i = 0; i < n; i++) {
         while (!st.empty() && A[st.back()] > A[i]) st.pop_back();
