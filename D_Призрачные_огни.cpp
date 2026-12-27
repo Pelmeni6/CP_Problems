@@ -4,7 +4,7 @@ using namespace std;
 
 void solve(){
     ll r, b, g, rb = 0, bg = 0, rg = 0;
-    cin >> r >> b >> g;
+    cin >> r >> g >> b;
     while ((r > 0) + (b > 0) + (g > 0) > 1)
     {
         if (r <= g && r <= b)
