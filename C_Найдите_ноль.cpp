@@ -6,6 +6,7 @@ ll ask(ll a, ll b){
     cout << "? " << a << ' ' << b << endl;
     ll res;
     cin >> res;
+    if (res == -1) exit(0);
     return res;
 }
 
@@ -18,7 +19,7 @@ void solve(){
     }
     if (ask(1, 3)) {cout << "! 1" << endl; return;}
     if (ask(1, 4)) {cout << "! 1" << endl; return;}
-    cout << "! 2";
+    cout << "! 2" << endl;
 }
 
 int main(){
