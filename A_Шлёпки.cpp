@@ -7,6 +7,7 @@ void solve(){
     cin >> n >> c >> k;
     vector<ll> A(n);
     for (auto &&i : A) cin >> i;
+    sort(A.begin(), A.end());
     for (int i = 0; i < n; i++)
     {
         if (A[i] > c) continue;
