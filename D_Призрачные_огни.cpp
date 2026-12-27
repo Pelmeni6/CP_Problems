@@ -39,16 +39,15 @@ void solve(){
         cout << "B";
         while (bg--) cout << "GB";
         bool ok = false;
-        while (rb--)
-        {
+        while (rb--) {
             cout << "RB";
             ok = true;
         }
-        if (ok){
-            while (rg--) cout << "GR";
+        if (ok) {
+            while (rg--) cout << "RG";
         }
         else {
-            while (rg--) cout << "RG";
+            while (rg--) cout << "GR";
         }
     }
     else
