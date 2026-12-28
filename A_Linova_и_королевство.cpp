@@ -29,8 +29,8 @@ int main(){
         A[v].push_back(u);
     }
     dfs(1, -1, 0);
-    sort(cost.rbegin(), cost.rend());
+    sort(cost.begin(), cost.end());
     for (int i = 0; i < k; i++) ans += cost[i];
-    cout << ans;
+    cout << abs(ans);
     return 0;
 }
