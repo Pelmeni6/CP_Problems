@@ -5,8 +5,7 @@ using namespace std;
 void solve(){
     ll n, m, x, y;
     cin >> n >> m >> x >> y;
-    bool ok = (x == 1 || x == n || y == 1 || y == m || (n * m) % 2 == 0);
-    if (ok) cout << "Alice\n";
+    if (x == 1 || x == n || y == 1 || y == m || (n * m) % 2 == 0) cout << "Alice\n";
     else cout << "Bob\n";
 }
 
