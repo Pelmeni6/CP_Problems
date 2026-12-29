@@ -7,7 +7,7 @@ void calc(ll a, ll b, ll curr){
     if (curr > ans) return;
     if (__gcd(a, b) == 1) {ans = min(ans, curr); return;}
     calc(a + 1, b, curr + 1);
-    calc(a, b + 1, curr);
+    calc(a, b + 1, curr + 1);
 }
 
 void solve(){
@@ -30,8 +30,8 @@ void solve(){
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(0);
-    int t;
-    cin >> t;
+    int t = 1;
+    //cin >> t;
     while (t--)
     {
         solve();
