@@ -34,6 +34,7 @@ int main(){
             }
         }
     }
+    if (d[n] == 1e18){cout << -1; return 0;}
     ll temp = n;
     while (temp != -1)
     {
